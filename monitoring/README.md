@@ -34,11 +34,14 @@ of truth is Grafana's own `grafana.db` (any in-UI edits live there, not here).
 
 ## Deploy
 
+On the host this repo is checked out at `/data/homelab`, so the update loop is:
+
 ```bash
-docker compose up -d
+cd /data/homelab && git pull
+cd monitoring && docker compose up -d
 ```
 
 Assumes the external network referenced in `docker-compose.yml` already exists
-(it's the Coolify-generated network for the Grafana service). After the stack
-is up, add a Prometheus data source in Grafana pointing at
-`http://prometheus:9090`, then import the dashboards above.
+(it's the Coolify-generated network for the Grafana service). The Prometheus
+data source and the dashboards above were provisioned into Grafana once via
+its API; they now live in Grafana's own `grafana.db`, not here.
